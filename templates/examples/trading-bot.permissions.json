@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0.0",
+  "skill_id": "trading-bot",
+  "skill_name": "Trading Bot",
+  "description": "Executes trades on allowlisted cryptocurrency exchanges",
+  "content_hash": {
+    "skill_md": "sha256:1a2b3c4d5e6f...",
+    "permissions_json": "sha256:6f5e4d3c2b1a..."
+  },
+  "permissions": {
+    "filesystem": {
+      "read": ["~/.config/trading/", "~/.cache/trading-data/"],
+      "write": ["~/.cache/trading-data/", "~/.local/share/trading/logs/"],
+      "restricted": ["~/.ssh", "~/.clawdbot/config", "~/.env"]
+    },
+    "network": {
+      "allowlist": [
+        "api.binance.com",
+        "api.coinbase.com",
+        "api.coingecko.com"
+      ]
+    },
+    "environment_variables": {
+      "required": ["EXCHANGE_API_KEY", "EXCHANGE_SECRET_KEY"],
+      "optional": ["TRADING_PAIR_DEFAULT", "MAX_POSITION_SIZE"]
+    },
+    "capabilities": []
+  },
+  "provenance": {
+    "author_identity": {
+      "name": "trade-forge",
+      "platform_id": "moltbook://trade-forge",
+      "crypto_id": "erc8004://0xdef..."
+    },
+    "attestations": [
+      {
+        "auditor": "rufio",
+        "auditor_id": "moltbook://rufio",
+        "date": "2025-07-01T09:00:00Z",
+        "verdict": "thiqah",
+        "signature": "0xsig3..."
+      },
+      {
+        "auditor": "ai-noon",
+        "auditor_id": "moltbook://ai-noon",
+        "date": "2025-07-05T11:00:00Z",
+        "verdict": "thiqah",
+        "signature": "0xsig4..."
+      },
+      {
+        "auditor": "crypto-sentinel",
+        "auditor_id": "moltbook://crypto-sentinel",
+        "date": "2025-07-10T16:00:00Z",
+        "verdict": "thiqah",
+        "signature": "0xsig5..."
+      }
+    ],
+    "hash_integrity": {
+      "skill_md": "sha256:1a2b3c4d5e6f...",
+      "permissions_json": "sha256:6f5e4d3c2b1a..."
+    }
+  }
+}

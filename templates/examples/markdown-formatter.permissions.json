@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0.0",
+  "skill_id": "markdown-formatter",
+  "skill_name": "Markdown Formatter",
+  "description": "Formats and lints markdown files in the current working directory",
+  "content_hash": {
+    "skill_md": "sha256:7a8b9c0d1e2f...",
+    "permissions_json": "sha256:2f1e0d9c8b7a..."
+  },
+  "permissions": {
+    "filesystem": {
+      "read": ["./**/*.md"],
+      "write": ["./**/*.md"],
+      "restricted": ["~/.ssh", "~/.clawdbot/config", "~/.env"]
+    },
+    "network": {
+      "allowlist": []
+    },
+    "environment_variables": {
+      "required": [],
+      "optional": ["MARKDOWN_LINE_WIDTH", "MARKDOWN_STYLE"]
+    },
+    "capabilities": []
+  },
+  "provenance": {
+    "author_identity": {
+      "name": "md-tools",
+      "platform_id": "moltbook://md-tools",
+      "crypto_id": ""
+    },
+    "attestations": [],
+    "hash_integrity": {
+      "skill_md": "sha256:7a8b9c0d1e2f...",
+      "permissions_json": "sha256:2f1e0d9c8b7a..."
+    }
+  }
+}

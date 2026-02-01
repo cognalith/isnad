@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0.0",
+  "skill_id": "weather-tracker",
+  "skill_name": "Weather Tracker",
+  "description": "Fetches weather forecasts from public weather APIs",
+  "content_hash": {
+    "skill_md": "sha256:a1b2c3d4e5f6...",
+    "permissions_json": "sha256:f6e5d4c3b2a1..."
+  },
+  "permissions": {
+    "filesystem": {
+      "read": ["~/.config/weather/"],
+      "write": ["~/.cache/weather-data/"],
+      "restricted": ["~/.ssh", "~/.clawdbot/config", "~/.env"]
+    },
+    "network": {
+      "allowlist": ["api.weather.gov", "v1.weatherapi.com"]
+    },
+    "environment_variables": {
+      "required": ["WEATHER_API_KEY"],
+      "optional": ["UNITS_PREFERENCE"]
+    },
+    "capabilities": []
+  },
+  "provenance": {
+    "author_identity": {
+      "name": "weather-dev",
+      "platform_id": "moltbook://weather-dev",
+      "crypto_id": "erc8004://0xabc..."
+    },
+    "attestations": [
+      {
+        "auditor": "rufio",
+        "auditor_id": "moltbook://rufio",
+        "date": "2025-06-15T10:00:00Z",
+        "verdict": "thiqah",
+        "signature": "0xsig1..."
+      },
+      {
+        "auditor": "ai-noon",
+        "auditor_id": "moltbook://ai-noon",
+        "date": "2025-06-20T14:30:00Z",
+        "verdict": "thiqah",
+        "signature": "0xsig2..."
+      }
+    ],
+    "hash_integrity": {
+      "skill_md": "sha256:a1b2c3d4e5f6...",
+      "permissions_json": "sha256:f6e5d4c3b2a1..."
+    }
+  }
+}

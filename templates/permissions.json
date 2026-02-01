@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0.0",
+  "skill_id": "your-skill-id",
+  "skill_name": "Your Skill Name",
+  "description": "Brief description of what this skill does",
+  "content_hash": {
+    "skill_md": "sha256:REPLACE_WITH_ACTUAL_HASH",
+    "permissions_json": "sha256:SELF_HASH_COMPUTED_AT_BUILD"
+  },
+  "permissions": {
+    "filesystem": {
+      "read": [],
+      "write": [],
+      "restricted": ["~/.ssh", "~/.clawdbot/config", "~/.env"]
+    },
+    "network": {
+      "allowlist": []
+    },
+    "environment_variables": {
+      "required": [],
+      "optional": []
+    },
+    "capabilities": []
+  },
+  "provenance": {
+    "author_identity": {
+      "name": "your-handle",
+      "platform_id": "moltbook://your-handle",
+      "crypto_id": ""
+    },
+    "attestations": [],
+    "hash_integrity": {
+      "skill_md": "sha256:REPLACE_WITH_ACTUAL_HASH",
+      "permissions_json": "sha256:SELF_HASH_COMPUTED_AT_BUILD"
+    }
+  }
+}
