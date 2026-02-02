@@ -1,10 +1,11 @@
 ---
 name: isnad
-description: >
-  The Isnad Chain — Agent skill security framework. Use when auditing skills
-  before installation, validating permissions.json manifests, verifying
-  provenance chains, or generating security manifests for new skills.
-  Triggers: /isnad, /permissions, /audit-skill
+description: The Isnad Chain — agent skill security framework with declarative permissions.json manifests, Maslahah proportionality testing, provenance chain verification, and trust classification. Use when auditing skills before installation, validating permission manifests, verifying author provenance, generating security manifests for new skills, or running incident response for compromised skills.
+license: MIT
+compatibility: Works with Claude Code, OpenClaw, Cursor, Codex, and any agent that reads JSON and markdown files.
+metadata:
+  author: cognalith
+  version: "1.0.0"
 ---
 
 # The Isnad Chain — Agent Skill Security
