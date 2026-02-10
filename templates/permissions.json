@@ -5,8 +5,9 @@
   "description": "Brief description of what this skill does",
   "content_hash": {
     "skill_md": "sha256:REPLACE_WITH_ACTUAL_HASH",
-    "permissions_json": "sha256:SELF_HASH_COMPUTED_AT_BUILD"
+    "permissions_json": "sha256:COMPUTE_WITH_THIS_FIELD_EMPTY_THEN_FILL"
   },
+  "_build_note": "To compute permissions_json hash: 1) Set the permissions_json value to an empty string, 2) Hash the entire file with sha256, 3) Replace the empty string with the resulting hash.",
   "permissions": {
     "filesystem": {
       "read": [],
@@ -31,7 +32,7 @@
     "attestations": [],
     "hash_integrity": {
       "skill_md": "sha256:REPLACE_WITH_ACTUAL_HASH",
-      "permissions_json": "sha256:SELF_HASH_COMPUTED_AT_BUILD"
+      "permissions_json": "sha256:COMPUTE_WITH_THIS_FIELD_EMPTY_THEN_FILL"
     }
   }
 }

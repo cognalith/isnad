@@ -45,7 +45,7 @@ Every skill must include a `permissions.json` manifest declaring its access requ
 |-------|-------------|
 | `schema_version` | Standard version (e.g., `"1.0.0"`) |
 | `skill_id` | Unique identifier for the skill |
-| `content_hash` | SHA-256 pins of skill.md and permissions.json |
+| `content_hash` | SHA-256 pins of SKILL.md and permissions.json |
 | `permissions` | Full access declaration (filesystem, network, env vars, capabilities) |
 
 ### Permission Keys
@@ -120,21 +120,21 @@ Audit a skill before installation. This is the primary security command.
 **Steps:**
 
 1. **Locate the skill files**
-   - Look for `permissions.json` and `skill.md` (or `SKILL.md`) at the given path
+   - Look for `permissions.json` and `SKILL.md` at the given path
    - If no path provided, search the current directory
    - If `permissions.json` is missing, report: **FAIL — No manifest found. This skill has no declared permissions.**
 
 2. **Validate the manifest schema**
    - Check for all mandatory fields: `schema_version`, `skill_id`, `content_hash`, `permissions`
-   - Verify `content_hash.skill_md` matches the actual SHA-256 of the skill.md file:
+   - Verify `content_hash.skill_md` matches the actual SHA-256 of the SKILL.md file:
      ```bash
-     sha256sum skill.md
+     sha256sum SKILL.md
      ```
    - If hash mismatch: **FAIL — Content has been modified since last audit. Possible tampering.**
    - Report: Schema validation PASS or FAIL with specific missing fields
 
 3. **Run the Maslahah Test (Proportionality Check)**
-   - Read the skill.md to understand the skill's stated purpose
+   - Read the SKILL.md to understand the skill's stated purpose
    - Compare the declared permissions against the stated utility:
 
    | Check | Red Flag Condition |
@@ -158,7 +158,7 @@ Audit a skill before installation. This is the primary security command.
    - Report trust classification
 
 5. **Static Analysis Scan**
-   - Search the skill.md content for known dangerous patterns:
+   - Search the SKILL.md content for known dangerous patterns:
      - `curl`, `wget`, `fetch` to undeclared endpoints
      - Base64 encoded strings (potential obfuscation)
      - `eval`, `exec`, `system`, `child_process` invocations
@@ -191,11 +191,11 @@ Generate a permissions.json manifest for a new or existing skill.
 **Steps:**
 
 1. **Find the skill file**
-   - Look for `skill.md` or `SKILL.md` in the current directory
+   - Look for `SKILL.md` in the current directory
    - If not found, ask the user to specify the path
 
 2. **Analyze the skill**
-   - Read the skill.md thoroughly
+   - Read the SKILL.md thoroughly
    - Identify what the skill does (its stated purpose and utility)
    - Determine what permissions it would need:
      - What files does it need to read/write?
@@ -204,9 +204,9 @@ Generate a permissions.json manifest for a new or existing skill.
      - Does it invoke shell commands, browser actions, or agent messaging?
 
 3. **Compute the content hash**
-   - Calculate SHA-256 of the skill.md file:
+   - Calculate SHA-256 of the SKILL.md file:
      ```bash
-     sha256sum skill.md
+     sha256sum SKILL.md
      ```
 
 4. **Generate the manifest**
@@ -329,7 +329,7 @@ Instead of loading the full `.env`, provide only the specific tokens allowlisted
 Before executing any skill, verify:
 ```bash
 # Compute actual hash
-ACTUAL=$(sha256sum skill.md | awk '{print $1}')
+ACTUAL=$(sha256sum SKILL.md | awk '{print $1}')
 # Compare to declared hash
 DECLARED=$(jq -r '.content_hash.skill_md' permissions.json | sed 's/sha256://')
 # They must match
@@ -342,7 +342,7 @@ DECLARED=$(jq -r '.content_hash.skill_md' permissions.json | sed 's/sha256://')
 
 - **Framework-agnostic**: The permissions.json standard works with any agent framework that reads JSON
 - **Pairs with BAMS**: When a skill compromise is detected, use `/isnad respond` to audit identity files (SOUL.md, MEMORY.md, CONTINUATION.md) for cognitive hijacking
-- **Git-friendly**: permissions.json should be committed alongside skill.md — git history provides a natural audit trail
+- **Git-friendly**: permissions.json should be committed alongside SKILL.md — git history provides a natural audit trail
 - **Extensible**: The capabilities array can be extended with framework-specific flags as the ecosystem evolves
 
 ---

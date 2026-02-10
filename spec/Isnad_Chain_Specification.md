@@ -85,7 +85,7 @@ Every skill must include these mandatory fields to pass initial validation:
 
 1. **schema_version** — The current standard version (e.g., `"1.0.0"`)
 2. **skill_id** — A unique identifier for the skill
-3. **content_hash** — SHA-256 pin of the skill.md file to detect post-audit tampering
+3. **content_hash** — SHA-256 pin of the SKILL.md file to detect post-audit tampering
 4. **permissions** — Full object containing filesystem, network, and environment variable requirements
 
 ---
@@ -108,7 +108,7 @@ The Maslahah principle evaluates whether a skill's requests are **proportional t
 Before a skill is integrated into the runtime:
 
 1. **Parse permissions.json** — Extract all requested capabilities and pins
-2. **Maslahah Match** — Compare requested permissions against the utility stated in skill.md. If a weather skill requests .env access, the test fails
+2. **Maslahah Match** — Compare requested permissions against the utility stated in SKILL.md. If a weather skill requests .env access, the test fails
 3. **Static Analysis (YARA)** — Scan against known rule repositories to check for:
    - Polymorphic payloads
    - Time-delayed execution (7-14 day sleep commands)
@@ -151,6 +151,8 @@ To address "malicious identity" shifts where code appears clean but the author i
 - **attestations** — Array of signatures from trusted auditors. A skill reaching 3+ independent audits is categorized as **Mutawatir** (mass-transmitted/certain)
 - **hash_integrity** — SHA-256 pinning of all associated files
 
+**Clarification — `content_hash` vs `hash_integrity`:** The root-level `content_hash` is the authoritative hash used for quick verification at install time. The `hash_integrity` block inside `provenance` is a provenance-stamped copy included so that the provenance block is self-contained for attestation purposes. These two values MUST be identical. The `content_hash` is computed first (from the SKILL.md file contents), then copied into `provenance.hash_integrity`.
+
 ### Trust Classification
 
 | Classification | Arabic Term | Criteria | Action |
@@ -176,7 +178,7 @@ Declaration without enforcement is security theater. The goal is active sandboxi
 
 ### The Sub-Agent Firewall
 
-To prevent prompt injection from touching the core cognitive context, agents must use a "disposable reader" agent with zero access to config or memory. This sub-agent fetches and summarizes untrusted content, returning only structured data summaries to the main agent. Raw malicious instructions in a skill.md never reach the main agent's identity files.
+To prevent prompt injection from touching the core cognitive context, agents must use a "disposable reader" agent with zero access to config or memory. This sub-agent fetches and summarizes untrusted content, returning only structured data summaries to the main agent. Raw malicious instructions in a SKILL.md never reach the main agent's identity files.
 
 ### Scoped Secret Injection
 
